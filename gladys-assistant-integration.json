@@ -3,177 +3,287 @@
   "type": "device",
   "name": "Tonies (Toniebox)",
   "description": {
-    "en": "Boîtes à histoires : batterie, lecture, contenu des Creative-Tonies",
-    "fr": "Intégration Tonies (Toniebox) pour Gladys Assistant.",
-    "de": "Tonies (Toniebox)-Integration für Gladys Assistant.",
-    "es": "Integración de Tonies (Toniebox) para Gladys Assistant."
+    "en": "Toniebox battery, Creative-Tonie content and chapters from the Tonies cloud",
+    "fr": "Batterie des Tonieboxes et contenu des Creative-Tonies via le cloud Tonies",
+    "de": "Toniebox-Akku und Inhalte der Creative-Tonies über die Tonies-Cloud",
+    "es": "Batería de la Toniebox y contenido de los Creative-Tonies vía la nube Tonies"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tonies-toniebox:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tonies-toniebox/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Tonies account",
+        "fr": "Compte Tonies",
+        "de": "Tonies-Konto",
+        "es": "Cuenta Tonies"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the e-mail and password of your Tonies (mytonies) account. Your Tonieboxes and Creative-Tonies are read from the Tonies cloud.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Tonies (mytonies). Vos Tonieboxes et Creative-Tonies sont lus depuis le cloud Tonies.",
+        "de": "Melde dich mit E-Mail und Passwort deines Tonies-Kontos (mytonies) an. Deine Tonieboxen und Creative-Tonies werden aus der Tonies-Cloud gelesen.",
+        "es": "Inicia sesión con el correo y la contraseña de tu cuenta Tonies (mytonies). Tus Tonieboxes y Creative-Tonies se leen desde la nube de Tonies."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://tonies.com",
+          "label": {
+            "en": "Tonies website",
+            "fr": "Site Tonies",
+            "de": "Tonies-Website",
+            "es": "Sitio de Tonies"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "E-mail of your Tonies account.",
+        "fr": "E-mail de votre compte Tonies.",
+        "de": "E-Mail deines Tonies-Kontos.",
+        "es": "Correo de tu cuenta Tonies."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Tonies account, stored by Gladys.",
+        "fr": "Mot de passe de votre compte Tonies, conservé par Gladys.",
+        "de": "Passwort deines Tonies-Kontos, von Gladys gespeichert.",
+        "es": "Contraseña de tu cuenta Tonies, guardada por Gladys."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Tonies cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Tonies, en secondes (une minute minimum).",
+        "de": "Wie oft die Tonies-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube de Tonies, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "battery_low_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für niedrigen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The \"Battery low\" scene trigger fires when a Toniebox falls under this level.",
+        "fr": "Le déclencheur de scène « Batterie faible » part quand une Toniebox passe sous ce niveau.",
+        "de": "Der Szenen-Auslöser „Akku schwach“ feuert, wenn eine Toniebox unter diesen Wert fällt.",
+        "es": "El disparador de escena «Batería baja» se activa cuando una Toniebox baja de este nivel."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Toniebox battery low",
+        "fr": "Batterie de Toniebox faible",
+        "de": "Toniebox-Akku schwach",
+        "es": "Batería de Toniebox baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A Toniebox battery fell under the low battery threshold.",
+        "fr": "La batterie d'une Toniebox est passée sous le seuil de batterie faible.",
+        "de": "Der Akku einer Toniebox ist unter die Schwelle gefallen.",
+        "es": "La batería de una Toniebox bajó del umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Toniebox",
+            "fr": "Toniebox",
+            "de": "Toniebox",
+            "es": "Toniebox"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "content_changed",
+      "label": {
+        "en": "Creative-Tonie content changed",
+        "fr": "Contenu d'un Creative-Tonie modifié",
+        "de": "Inhalt eines Creative-Tonies geändert",
+        "es": "Contenido de un Creative-Tonie modificado"
+      },
+      "description": {
+        "en": "The number of chapters of a Creative-Tonie changed.",
+        "fr": "Le nombre de chapitres d'un Creative-Tonie a changé.",
+        "de": "Die Anzahl der Kapitel eines Creative-Tonies hat sich geändert.",
+        "es": "El número de capítulos de un Creative-Tonie ha cambiado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Creative-Tonie",
+            "fr": "Creative-Tonie",
+            "de": "Creative-Tonie",
+            "es": "Creative-Tonie"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "chapters",
+          "type": "number",
+          "label": {
+            "en": "Chapters",
+            "fr": "Chapitres",
+            "de": "Kapitel",
+            "es": "Capítulos"
+          }
+        },
+        {
+          "key": "previous_chapters",
+          "type": "number",
+          "label": {
+            "en": "Previous chapters",
+            "fr": "Chapitres précédents",
+            "de": "Frühere Kapitel",
+            "es": "Capítulos anteriores"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_tonies",
+      "label": {
+        "en": "Refresh the Tonies",
+        "fr": "Rafraîchir les Tonies",
+        "de": "Tonies aktualisieren",
+        "es": "Actualizar los Tonies"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Tonies cloud now, without waiting for the refresh interval.",
+        "fr": "Lit le cloud Tonies maintenant, sans attendre l'intervalle de rafraîchissement.",
+        "de": "Liest die Tonies-Cloud sofort, ohne das Intervall abzuwarten.",
+        "es": "Lee la nube de Tonies ahora, sin esperar al intervalo de actualización."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "tonieboxes",
+          "type": "number",
+          "label": {
+            "en": "Tonieboxes found",
+            "fr": "Tonieboxes trouvées",
+            "de": "Gefundene Tonieboxen",
+            "es": "Tonieboxes encontradas"
+          }
+        },
+        {
+          "key": "creative_tonies",
+          "type": "number",
+          "label": {
+            "en": "Creative-Tonies found",
+            "fr": "Creative-Tonies trouvés",
+            "de": "Gefundene Creative-Tonies",
+            "es": "Creative-Tonies encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "tonies_status",
+      "label": {
+        "en": "Tonies",
+        "fr": "Tonies",
+        "de": "Tonies",
+        "es": "Tonies"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Toniebox batteries and the chapters left on each Creative-Tonie.",
+        "fr": "Batteries des Tonieboxes et chapitres de chaque Creative-Tonie.",
+        "de": "Toniebox-Akkus und Kapitel jedes Creative-Tonies.",
+        "es": "Baterías de las Tonieboxes y capítulos de cada Creative-Tonie."
+      },
+      "icon": "music",
+      "action_timeout_seconds": 60
     }
   ]
 }
