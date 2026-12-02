@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Tonies (Toniebox) integration, created from the Gladys JavaScript template.
+- Tonies cloud client (account e-mail and password): one device per Toniebox (battery) and per Creative-Tonie (chapters, remaining time).
+- Scene triggers `battery_low` and `content_changed`, scene action `refresh_tonies`, dashboard widget `tonies_status`, and a "Test the connection" button.
+- English, French, German and Spanish manifest texts, messages and documentation; a cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1), no bump needed.
+
+### Removed
+
+- The template's demonstration devices, Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tonies-toniebox/commits/main
